@@ -288,7 +288,11 @@ func (f *fsmAddressFamily) multiProtocolUpdate(path *route.Path, nlri packet.Mul
 		return
 	}
 
-	path.BGPPath.PathIdentifier = nlri.NLRI.PathIdentifier
+	// An empty NLRI list is valid (RFC 4271 / RFC 4760) and decodes as nil.
+	// The next hop is still present and must be recorded on the path.
+	if nlri.NLRI != nil {
+		path.BGPPath.PathIdentifier = nlri.NLRI.PathIdentifier
+	}
 	path.BGPPath.BGPPathA.NextHop = nlri.NextHop
 
 	for n := nlri.NLRI; n != nil; n = n.Next {
