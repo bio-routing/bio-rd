@@ -48,7 +48,7 @@ func (s openConfirmState) run() (state, string) {
 }
 
 func (s *openConfirmState) checkHoldtimer() (state, string) {
-	if time.Since(s.fsm.lastUpdateOrKeepalive) > s.fsm.holdTime {
+	if s.fsm.holdTime != 0 && time.Since(s.fsm.lastUpdateOrKeepalive) > s.fsm.holdTime {
 		return s.holdTimerExpired()
 	}
 
